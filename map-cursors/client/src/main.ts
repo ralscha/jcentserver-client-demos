@@ -1,3 +1,4 @@
+import { trackSubscription } from '../../../client-common/channel-status';
 import {Centrifuge, MapSubscription, TransportEndpoint} from 'centrifuge';
 import './style.css';
 
@@ -93,6 +94,7 @@ async function ensureConnection() {
     renderCursors();
   });
 
+  trackSubscription(subscription);
   subscription.subscribe();
 }
 

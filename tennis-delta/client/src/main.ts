@@ -1,3 +1,4 @@
+import { trackSubscription } from '../../../client-common/channel-status';
 import {Centrifuge, Subscription, TransportEndpoint} from 'centrifuge';
 import './style.css';
 
@@ -254,6 +255,7 @@ async function connectFeed(mode: FeedMode, delta: boolean) {
 
   subscriptions[mode] = subscription;
   clients[mode] = client;
+  trackSubscription(subscription);
   subscription.subscribe();
   client.connect();
 

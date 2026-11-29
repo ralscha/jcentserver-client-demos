@@ -1,3 +1,4 @@
+import { trackSubscription } from '../../../client-common/channel-status';
 import {Centrifuge, TransportEndpoint} from 'centrifuge';
 import {v4 as uuidv4} from 'uuid';
 
@@ -317,6 +318,7 @@ class Game {
                 }
             });
 
+            trackSubscription(subscription);
             subscription.subscribe();
             this.centrifuge.connect();
 

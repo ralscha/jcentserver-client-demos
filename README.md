@@ -8,6 +8,16 @@ Centrifuge now disconnects when a page enters the browser's back/forward cache a
 reconnects with recovery when it is restored. Exceptions thrown from SDK event
 handlers stop the connection, so handle application errors inside those callbacks.
 
+## Demos by Centrifugo feature
+
+| Feature | Demos |
+| --- | --- |
+| Channels and publishing | [Simple chat](simple-chat), [multi-room chat](chat), [typing indicators](simple-chat-2), [shared whiteboard](whiteboard) |
+| Server-side subscriptions and live telemetry | [ISS tracker](iss), [poll](poll), [gauge](gauge), [CPU charts](smoothie), [vehicle maps](maps) |
+| Presence and collaborative state | [Presence dashboard](presence-dashboard), [map cursors](map-cursors), [shared poll votes](shared-poll-votes) |
+| Recovery, storage, and compression | [Recovery lab](recovery-lab), [PostgreSQL orders](pg-orders), [tennis delta compression](tennis-delta) |
+| Multiplayer and peer signaling | [Snake](snake), [WebRTC data channel](datachannel) |
+
 | Demo | What it demonstrates | Server port | Client port |
 | --- | --- | ---: | ---: |
 | `chat` | Multi-room chat with cached history | 8080 | 5173 |

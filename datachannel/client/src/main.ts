@@ -1,3 +1,4 @@
+import { trackSubscription } from '../../../client-common/channel-status';
 import { Centrifuge, TransportEndpoint } from 'centrifuge';
 import { DataSet } from 'vis-data';
 import { Network } from 'vis-network';
@@ -257,6 +258,7 @@ async function init() {
     }
   });
 
+  trackSubscription(sub);
   sub.subscribe();
   centrifuge.connect();
 

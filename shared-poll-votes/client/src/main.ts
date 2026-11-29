@@ -1,3 +1,4 @@
+import { trackSubscription } from '../../../client-common/channel-status';
 import {Centrifuge, SharedPollSubscription, TransportEndpoint} from 'centrifuge';
 import './style.css';
 
@@ -120,6 +121,7 @@ async function connect() {
     render();
   });
 
+  trackSubscription(sub);
   sub.subscribe();
   client.connect();
 }

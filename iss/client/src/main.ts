@@ -1,3 +1,4 @@
+import { trackServerChannels } from '../../../client-common/channel-status';
 import satIconUrl from './saticon.gif'
 import {Centrifuge, TransportEndpoint} from 'centrifuge';
 import * as maptilersdk from '@maptiler/sdk';
@@ -42,6 +43,7 @@ async function main() {
     const tokenResponse = await fetchCentrifugoToken();
 
     const centrifuge = new Centrifuge(transports(), {token: tokenResponse.token});
+    trackServerChannels(centrifuge);
 
     // Publications from server-side subscriptions arrive on the client itself.
     centrifuge.on('publication', ctx => updateMarker(map, ctx.data));

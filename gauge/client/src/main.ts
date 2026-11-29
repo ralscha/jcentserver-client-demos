@@ -1,3 +1,4 @@
+import { trackSubscription } from '../../../client-common/channel-status';
 import * as echarts from 'echarts/core';
 import {GaugeChart} from 'echarts/charts';
 import {CanvasRenderer} from 'echarts/renderers';
@@ -81,6 +82,7 @@ async function main() {
             });
         }
     });
+    trackSubscription(sub);
     sub.subscribe();
 
     centrifuge.connect();

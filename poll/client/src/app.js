@@ -1,3 +1,4 @@
+import { trackServerChannels } from '../../../client-common/channel-status';
 import * as echarts from 'echarts/core';
 import {PieChart} from 'echarts/charts';
 import {TitleComponent, TooltipComponent} from 'echarts/components';
@@ -110,6 +111,7 @@ export async function init() {
   drawChart(pollData, chart);
 
   const centrifuge = new Centrifuge(transports(), {token});
+  trackServerChannels(centrifuge);
   centrifuge.on('publication', (ctx) => {
     const data = ctx.data?.result;
     if (typeof data === 'string') {

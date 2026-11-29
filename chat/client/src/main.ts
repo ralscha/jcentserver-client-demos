@@ -1,3 +1,4 @@
+import { trackSubscription } from '../../../client-common/channel-status';
 import { Centrifuge, Subscription, TransportEndpoint } from 'centrifuge';
 import './style.css';
 
@@ -125,6 +126,7 @@ async function switchRoom(room: string) {
         appendMessage(data.message);
       }
     });
+    trackSubscription(sub);
     sub.subscribe();
     roomSubscriptions.set(room, sub);
   }
@@ -204,6 +206,7 @@ async function signin() {
       });
     }
   });
+  trackSubscription(roomsSub);
   roomsSub.subscribe();
   centrifuge.connect();
 

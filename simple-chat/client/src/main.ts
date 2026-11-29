@@ -1,3 +1,4 @@
+import { trackSubscription } from '../../../client-common/channel-status';
 import {Centrifuge, TransportEndpoint} from 'centrifuge';
 
 const serverUrl = import.meta.env.VITE_SERVER_URL ?? 'http://localhost:8080';
@@ -74,6 +75,7 @@ async function main() {
         const me = sentMessages.delete(msg.id);
         show(msg, me);
     });
+    trackSubscription(sub);
     sub.subscribe();
 
     centrifuge.connect();

@@ -1,3 +1,4 @@
+import { trackSubscription } from '../../../client-common/channel-status';
 import * as echarts from 'echarts/core';
 import {LineChart} from 'echarts/charts';
 import {GridComponent, LegendComponent, TitleComponent, TooltipComponent} from 'echarts/components';
@@ -188,6 +189,7 @@ async function main() {
         updateHostChart('host3');
         updateHostChart('host4');
     });
+    trackSubscription(sub);
     sub.subscribe();
 
     centrifuge.connect();

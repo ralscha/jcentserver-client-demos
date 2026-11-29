@@ -1,3 +1,4 @@
+import { trackSubscription } from '../../../client-common/channel-status';
 import {Centrifuge, TransportEndpoint} from 'centrifuge';
 import * as maptilersdk from '@maptiler/sdk';
 import '@maptiler/sdk/dist/maptiler-sdk.css';
@@ -75,10 +76,12 @@ async function main() {
 
     const blueSubscription = centrifuge.newSubscription('map.blue');
     blueSubscription.on('publication', ctx => moveCar('blue', ctx.data as LatLng));
+    trackSubscription(blueSubscription);
     blueSubscription.subscribe();
 
     const redSubscription = centrifuge.newSubscription('map.red');
     redSubscription.on('publication', ctx => moveCar('red', ctx.data as LatLng));
+    trackSubscription(redSubscription);
     redSubscription.subscribe();
 
     centrifuge.connect();

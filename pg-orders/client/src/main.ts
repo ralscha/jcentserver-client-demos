@@ -1,3 +1,4 @@
+import { trackSubscription } from '../../../client-common/channel-status';
 import {Centrifuge, Subscription} from 'centrifuge';
 import type {StreamPosition, TransportEndpoint} from 'centrifuge';
 import './style.css';
@@ -144,6 +145,7 @@ async function connect() {
     applyOrderEvent(ctx.data as OrderEvent);
   });
 
+  trackSubscription(subscription);
   subscription.subscribe();
   centrifuge.connect();
 }

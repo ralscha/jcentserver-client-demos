@@ -1,3 +1,4 @@
+import { trackSubscription } from '../../../client-common/channel-status';
 import {Centrifuge, Subscription, TransportEndpoint} from 'centrifuge';
 import './style.css';
 
@@ -113,6 +114,7 @@ async function ensureConnection() {
     handlePublication(ctx.data as RecoveryEvent);
   });
 
+  trackSubscription(subscription);
   subscription.subscribe();
 }
 

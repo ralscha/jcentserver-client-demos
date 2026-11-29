@@ -1,3 +1,4 @@
+import { trackSubscription } from '../../../client-common/channel-status';
 import { Centrifuge, TransportEndpoint } from 'centrifuge';
 import './style.css';
 
@@ -163,6 +164,7 @@ async function init() {
     );
   });
 
+  trackSubscription(sub);
   sub.subscribe();
   centrifuge.connect();
 }
