@@ -9,12 +9,12 @@
     "preview": "vite preview"
   },
   "devDependencies": {
-    "typescript": "7.0.2",
-    "vite": "8.4.1"
+    "typescript": "7.1.2",
+    "vite": "8.4.4"
   },
   "dependencies": {
     "centrifuge": "5.8.0",
-    "vis-network": "10.1.5",
+    "vis-network": "10.1.7",
     "vis-data": "8.0.6"
   }
 }
