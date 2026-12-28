@@ -9,11 +9,11 @@
     "preview": "vite preview"
   },
   "devDependencies": {
-    "typescript": "7.0.2",
-    "vite": "8.4.1"
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
   },
   "dependencies": {
-    "@maptiler/sdk": "5.0.0",
+    "@maptiler/sdk": "5.1.0",
     "centrifuge": "5.8.0"
   }
 }
